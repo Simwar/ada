@@ -26,7 +26,7 @@ export interface ResolvedModel {
  */
 export function resolveModel(env: NodeJS.ProcessEnv = process.env): ResolvedModel {
   const provider = env.ASTROPOD_MODEL_PROVIDER ?? "anthropic";
-  const id = env.ANTHROPIC_MODEL ?? "claude-opus-4-8";
+  const id = env.ANTHROPIC_MODEL ?? "claude-opus-4-6";
   return { id, provider };
 }
 
@@ -50,7 +50,7 @@ export function claudeSpawnEnv(
   // (claude-opus-4-8 / claude-sonnet-4-6 / claude-haiku-4-5), NOT a dated id.
   // (`drop_params: true` on the gateway may silently drop Bedrock-unsupported
   // fields — validate thinking/tool-use over a real gateway; see README.)
-  const astroGatewayUrl = env.ASTRO_GATEWAY_URL;
+  const astroGatewayUrl = `${env.ASTRO_GATEWAY_URL}/anthropic`;
   const baseUrl = env.ANTHROPIC_BASE_URL ?? astroGatewayUrl;
   const authToken = env.ANTHROPIC_AUTH_TOKEN ?? (astroGatewayUrl ? env.ASTRO_GATEWAY_API_KEY : undefined);
   const apiKey = env.ANTHROPIC_API_KEY;
